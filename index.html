@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparación de números</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="exercise">
+        <section class="exercise__panel" aria-labelledby="exercise-title">
+            <h1 class="exercise__title" id="exercise-title">Ordenar 3 números</h1>
+            <p class="exercise__description">
+                Ingresa tres números y revisa el resultado ordenado en pantalla.
+            </p>
+
+            <button class="exercise__button" id="startButton" type="button">
+                Pedir números
+            </button>
+        </section>
+
+        <section class="exercise__results" aria-live="polite">
+            <article class="result-card">
+                <h2 class="result-card__title">Números ingresados</h2>
+                <p class="result-card__value" id="enteredNumbers">Sin datos</p>
+            </article>
+
+            <article class="result-card">
+                <h2 class="result-card__title">De mayor a menor</h2>
+                <p class="result-card__value" id="descendingNumbers">Sin datos</p>
+            </article>
+
+            <article class="result-card">
+                <h2 class="result-card__title">De menor a mayor</h2>
+                <p class="result-card__value" id="ascendingNumbers">Sin datos</p>
+            </article>
+
+            <article class="result-card result-card--highlight" id="analysisCard" hidden>
+                <h2 class="result-card__title">Análisis</h2>
+                <p class="result-card__value" id="analysisMessage"></p>
+            </article>
+        </section>
+    </main>
+
+    <div class="number-modal" id="numberModal" aria-hidden="true">
+        <form class="number-modal__box" id="numberForm">
+            <p class="number-modal__step" id="numberStep">Número 1 de 3</p>
+            <label class="number-modal__label" for="numberInput" id="numberLabel">
+                Ingresa el número 1
+            </label>
+            <input
+                class="number-modal__input"
+                id="numberInput"
+                type="number"
+                step="any"
+                autocomplete="off"
+                required
+            >
+            <p class="number-modal__error" id="numberError" aria-live="polite"></p>
+            <div class="number-modal__actions">
+                <button class="number-modal__button number-modal__button--secondary" id="cancelButton" type="button">
+                    Cancelar
+                </button>
+                <button class="number-modal__button" type="submit">
+                    Continuar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
